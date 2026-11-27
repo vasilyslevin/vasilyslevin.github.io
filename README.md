@@ -12,8 +12,12 @@ Live site: [vasilyslevin.github.io](https://vasilyslevin.github.io)
 |---|---|
 | `index.html` | About: background, credentials, interests, contact |
 | `about/resume.html` | Resume: education, legal experience, community service |
-| `handbooks/index.html` | Handbooks: index |
+| `apps/index.html` | Apps: available applications |
+| `design/index.html` | Design and 3D work |
+| `photography/index.html` | Photography |
+| `handbooks/index.html` | Handbooks: index and PDF downloads |
 | `forsale/index.html` | For Sale: current listings |
+| `forsale/wrx.html` | 2015 Subaru WRX listing |
 
 ## Structure
 
@@ -26,16 +30,23 @@ Live site: [vasilyslevin.github.io](https://vasilyslevin.github.io)
 │   └── photo.jpg
 ├── about/
 │   └── resume.html
+├── apps/
+│   └── index.html
+├── design/
+│   └── index.html
+├── photography/
+│   └── index.html
 ├── handbooks/
 │   ├── index.html
-│   └── bar-system.html
+│   └── *.pdf
 └── forsale/
-    └── index.html
+    ├── index.html
+    └── wrx.html
 ```
 
 ## Stack
 
-Plain HTML and CSS. No framework, no build step, no JavaScript dependencies.
+The site uses plain HTML and CSS. It has no framework or build step and no JavaScript dependencies.
 The resume page prints cleanly via Ctrl+P / Cmd+P.
 
 ## Notes
