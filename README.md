@@ -46,7 +46,7 @@ Live site: [vasilyslevin.github.io](https://vasilyslevin.github.io)
 
 ## Stack
 
-The site uses plain HTML and CSS. It has no framework or build step and no JavaScript dependencies.
+Plain HTML and CSS. No framework, no build step, no JavaScript dependencies.
 The resume page prints cleanly via Ctrl+P / Cmd+P.
 
 ## Notes
