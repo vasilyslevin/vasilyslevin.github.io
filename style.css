@@ -1,9 +1,11 @@
 /* === LEVIN SITE --- style.css === */
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Atkinson+Hyperlegible+Mono:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 
+/* Two appearances ship. Light is the default for every visitor; AMOLED Dark is
+   a stored choice. Every text token measures 4.5:1 or better on its surface. */
 :root {
-  --bg:           #fafaf8;
-  --surface:      #f2f1ee;
+  --bg:           #ffffff;
+  --surface:      #f8fafc;
   --border:       #1a1a1a;
   --accent:       #00397a;
   --accent-soft:  #dce8f5;
@@ -11,28 +13,29 @@
   --warn-soft:    #fdf0f0;
   --ok:           #1a5c2a;
   --ok-soft:      #edf7ef;
-  --text:         #28251d;
-  --muted:        #555;
-  --text-faint:   #999;
+  --text:         #14181d;
+  --muted:        #4a5563;
+  --text-faint:   #5f6b78;
   --max:          860px;
   --font-body:    'Charter', 'Century Schoolbook', serif;
   --font-ui:      'Atkinson Hyperlegible Next', sans-serif;
   --mono:         'Atkinson Hyperlegible Mono', monospace;
 }
 
-[data-theme="dark"] {
+/* AMOLED Dark: a true black canvas, cards at #0b0f14, crisp borders. */
+[data-theme="amoled"] {
   --bg:           #000000;
-  --surface:      #222226;
-  --border:       #ccc;
-  --accent:       #6ba3e0;
-  --accent-soft:  #1a2a3a;
-  --warn:         #e07070;
-  --warn-soft:    #2a1a1a;
-  --ok:           #6abf7a;
-  --ok-soft:      #1a2a1e;
-  --text:         #e8e8e4;
-  --muted:        #bbb;
-  --text-faint:   #666;
+  --surface:      #0b0f14;
+  --border:       #26313d;
+  --accent:       #7db6f5;
+  --accent-soft:  #152436;
+  --warn:         #f0a0a0;
+  --warn-soft:    #2a1518;
+  --ok:           #7fdc99;
+  --ok-soft:      #10241a;
+  --text:         #f4f7fb;
+  --muted:        #b6c2cf;
+  --text-faint:   #93a1b0;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,30 +69,44 @@ nav .nav-inner {
 nav ul {
   display: flex; gap: 1.6rem;
   list-style: none;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-nav ul li a { color: var(--text); font-weight: 700; }
+/* Every navigation link carries the same 44 px hit area as the appearance
+   toggle that sits beside it. */
+nav ul li a {
+  color: var(--text); font-weight: 700;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
 nav ul li a:hover { color: var(--accent); text-decoration: none; }
 nav ul li a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
 
-/* THEME TOGGLE */
+/* THEME TOGGLE. A website has no Settings sheet, so one 44x44 icon control
+   sits in the top bar on every page. */
 [data-theme-toggle] {
   background: none;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
   color: var(--text);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  opacity: 0.6;
-  transition: opacity 0.15s;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  flex: 0 0 auto;
+  transition: color 0.15s, border-color 0.15s;
 }
-[data-theme-toggle]:hover { opacity: 1; }
+[data-theme-toggle]:hover { color: var(--accent); border-color: var(--accent); }
+[data-theme-toggle] svg { width: 20px; height: 20px; display: block; }
+[data-theme="light"] .theme-glyph-sun { display: none; }
+[data-theme="amoled"] .theme-glyph-moon { display: none; }
+/* The two pages that carry a bare nav list anchor the control to the bar. */
+nav > [data-theme-toggle] { position: absolute; right: 1rem; top: 0.45rem; }
 
 /* PAGE WRAPPER */
 main {
@@ -162,9 +179,9 @@ h4.subsub {
   margin-top: 0.3rem;
 }
 .keybox-lines .kline {
-  white-space: nowrap;
   font-size: 0.93rem;
   line-height: 1.55;
+  overflow-wrap: break-word;
 }
 .exbox {
   border: 1px solid var(--accent);
@@ -198,7 +215,7 @@ h4.subsub {
 /* TAGS */
 .tag {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 1px solid var(--border);
@@ -227,7 +244,7 @@ h4.subsub {
 .card-body .price { font-size: 1.05rem; color: var(--accent); font-weight: 700; }
 .badge {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-radius: 3px;
@@ -247,12 +264,16 @@ h4.subsub {
   nav ul {
     flex-wrap: wrap;
     gap: 0.5rem 0.9rem;
-    font-size: 0.68rem;
+    font-size: 0.875rem;
   }
   [data-theme-toggle] { margin-left: auto; }
   .profile-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
   .profile-photo { width: 90px; }
 }
+
+/* Contact links carry the same 44 px hit area as the rest of the bar. */
+a[href^="mailto"] { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* PRINT */
 @media print {
